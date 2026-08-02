@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lincoln Heritage Academy - Empowering Students for a Brighter Future. Premium education from elementary to college programs.">
+    <meta name="keywords" content="School, College, Education, Admissions, Academics, Lincoln Heritage Academy">
+    <title>Lincoln Heritage Academy | Excellence in Education</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        navy: '#0A192F',
+                        primary: '#1E3A8A',
+                        gold: '#F59E0B',
+                        light: '#F8FAFC',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
+                        'glow': '0 0 20px rgba(245, 158, 11, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        /* Smooth Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #1E3A8A; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0A192F; }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Timeline */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e2e8f0;
+        }
+        @media (min-width: 768px) {
+            .timeline-line::before { left: 50%; transform: translateX(-50%); }
+        }
+
+        /* Hover image zoom */
+        .img-zoom-container { overflow: hidden; }
+        .img-zoom-container img { transition: transform 0.6s ease; }
+        .img-zoom-container:hover img { transform: scale(1.1); }
+    </style>
+</head>
+<body class="font-sans bg-light text-gray-800 antialiased overflow-x-hidden">
+
+    <!-- Top Bar -->
+    <div class="bg-navy text-white text-xs py-2 hidden md:block">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <div class="flex space-x-6">
+                <span><i class="fas fa-phone mr-2 text-gold"></i> +1 (800) 123-4567</span>
+                <span><i class="fas fa-envelope mr-2 text-gold"></i> admissions@lincolnheritage.edu</span>
+            </div>
+            <div class="flex space-x-4">
+                <a href="#" class="hover:text-gold transition">Alumni</a>
+                <a href="#" class="hover:text-gold transition">Careers</a>
+                <a href="#" class="hover:text-gold transition">Parents</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header id="header" class="fixed w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-sm shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="flex items-center gap-2 group">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white group-hover:bg-navy transition">
+                            <i class="fas fa-university text-xl"></i>
+                        </div>
+                        <span class="font-serif font-bold text-2xl text-navy tracking-tight">Lincoln Heritage</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex space-x-6 items-center font-medium text-sm text-gray-700">
+                    <a href="#home" class="hover:text-primary transition">Home</a>
+                    <a href="#about" class="hover:text-primary transition">About</a>
+                    <a href="#academics" class="hover:text-primary transition">Academics</a>
+                    <a href="#admissions" class="hover:text-primary transition">Admissions</a>
+                    <a href="#faculty" class="hover:text-primary transition">Faculty</a>
+                    <a href="#campus" class="hover:text-primary transition">Campus Life</a>
+                    <a href="#news" class="hover:text-primary transition">News</a>
+                </nav>
+
+                <!-- CTA Buttons -->
+                <div class="hidden lg:flex items-center space-x-3">
+                    <a href="#portal" class="text-primary font-semibold text-sm hover:text-navy transition">Student Portal</a>
+                    <a href="#apply" class="bg-primary text-white px-5 py-2.5 rounded-full font-medium text-sm hover:bg-navy shadow-lg shadow-primary/30 transition transform hover:-translate-y-0.5">Apply Now</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-primary focus:outline-none p-2" aria-label="Menu">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 absolute w-full shadow-soft">
+            <div class="px-4 pt-2 pb-6 space-y-1 text-base font-medium">
+                <a href="#home" class="block px-3 py-3 text-gray-800 hover:bg-gray-50 rounded-md">Home</a>
+                <a href="#about" class="block px-3 py-3 text-gray-800 hover:bg-gray-50 rounded-md">About</a>
+                <a href="#academics" class="block px-3 py-3 text-gray-800 hover:bg-gray-50 rounded-md">Academics</a>
+                <a href="#admissions" class="block px-3 py-3 text-gray-800 hover:bg-gray-50 rounded-md">Admissions</a>
+                <a href="#faculty" class="block px-3 py-3 text-gray-800 hover:bg-gray-50 rounded-md">Faculty</a>
+                <a href="#campus" class="block px-3 py-3 text-gray-800 hover:bg-gray-50 rounded-md">Campus Life</a>
+                <a href="#contact" class="block px-3 py-3 text-gray-800 hover:bg-gray-50 rounded-md">Contact</a>
+                <div class="pt-4 flex flex-col gap-3">
+                    <a href="#portal" class="block w-full text-center border border-primary text-primary px-4 py-2 rounded-md">Student Portal</a>
+                    <a href="#apply" class="block w-full text-center bg-primary text-white px-4 py-2 rounded-md">Apply Now</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-20 pb-32 flex items-center min-h-[90vh]">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Beautiful University Campus" class="w-full h-full object-cover" loading="eager" />
+            <div class="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/70 to-transparent"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pt-16">
+            <div class="max-w-2xl text-white">
+                <span class="inline-block py-1 px-3 rounded-full bg-gold/20 text-gold font-semibold text-sm mb-4 border border-gold/30 uppercase tracking-wider backdrop-blur-sm">Admissions Open 2026-2027</span>
+                <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+                    Empowering Students for a <span class="text-gold">Brighter Future</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-200 mb-10 font-light max-w-xl">
+                    Experience world-class education, state-of-the-art facilities, and a diverse community that nurtures leadership and innovation.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#admissions" class="bg-gold text-navy font-bold px-8 py-4 rounded-full text-center hover:bg-yellow-400 transition transform hover:-translate-y-1 shadow-glow flex items-center justify-center gap-2">
+                        Apply for Admission <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#academics" class="bg-white/10 backdrop-blur-md border border-white/30 text-white font-medium px-8 py-4 rounded-full text-center hover:bg-white/20 transition transform hover:-translate-y-1">
+                        Explore Programs
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Bar Overlay -->
+        <div class="absolute bottom-0 left-0 w-full translate-y-1/2 z-20 px-4 sm:px-6 lg:px-8 hidden md:block">
+            <div class="max-w-6xl mx-auto glass rounded-2xl shadow-xl p-8 flex justify-around items-center">
+                <div class="text-center">
+                    <div class="text-4xl font-serif font-bold text-primary mb-1"><span class="counter" data-target="5000">0</span>+</div>
+                    <div class="text-sm font-medium text-gray-500 uppercase tracking-wide">Students Enrolled</div>
+                </div>
+                <div class="w-px h-12 bg-gray-200"></div>
+                <div class="text-center">
+                    <div class="text-4xl font-serif font-bold text-primary mb-1"><span class="counter" data-target="250">0</span>+</div>
+                    <div class="text-sm font-medium text-gray-500 uppercase tracking-wide">Expert Teachers</div>
+                </div>
+                <div class="w-px h-12 bg-gray-200"></div>
+                <div class="text-center">
+                    <div class="text-4xl font-serif font-bold text-primary mb-1"><span class="counter" data-target="50">0</span>+</div>
+                    <div class="text-sm font-medium text-gray-500 uppercase tracking-wide">Academic Programs</div>
+                </div>
+                <div class="w-px h-12 bg-gray-200"></div>
+                <div class="text-center">
+                    <div class="text-4xl font-serif font-bold text-primary mb-1"><span class="counter" data-target="98">0</span>%</div>
+                    <div class="text-sm font-medium text-gray-500 uppercase tracking-wide">Graduation Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile Stats (Visible only on small screens) -->
+    <section class="md:hidden bg-white py-10 border-b border-gray-100">
+        <div class="grid grid-cols-2 gap-6 px-4">
+            <div class="text-center">
+                <div class="text-3xl font-serif font-bold text-primary"><span class="counter-mobile" data-target="5000">5000</span>+</div>
+                <div class="text-xs text-gray-500 uppercase mt-1">Students</div>
+            </div>
+            <div class="text-center">
+                <div class="text-3xl font-serif font-bold text-primary"><span class="counter-mobile" data-target="250">250</span>+</div>
+                <div class="text-xs text-gray-500 uppercase mt-1">Teachers</div>
+            </div>
+            <div class="text-center">
+                <div class="text-3xl font-serif font-bold text-primary"><span class="counter-mobile" data-target="50">50</span>+</div>
+                <div class="text-xs text-gray-500 uppercase mt-1">Programs</div>
+            </div>
+            <div class="text-center">
+                <div class="text-3xl font-serif font-bold text-primary"><span class="counter-mobile" data-target="98">98</span>%</div>
+                <div class="text-xs text-gray-500 uppercase mt-1">Graduation</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 md:py-32 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="animate-on-scroll">
+                    <div class="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-4">About Our Institution</div>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-navy mb-6">A Legacy of Academic Excellence Since 1954</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Lincoln Heritage Academy stands as a premier educational institution dedicated to cultivating intellect, character, and lifelong learning. Our holistic approach ensures that students are not only academically proficient but also ethically grounded and socially responsible.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-gold/20 flex items-center justify-center text-gold mt-1">
+                                <i class="fas fa-check text-xs"></i>
+                            </div>
+                            <div class="ml-3">
+                                <h4 class="font-semibold text-navy">Our Mission</h4>
+                                <p class="text-sm text-gray-500">To inspire and empower students to achieve their highest potential.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-gold/20 flex items-center justify-center text-gold mt-1">
+                                <i class="fas fa-eye text-xs"></i>
+                            </div>
+                            <div class="ml-3">
+                                <h4 class="font-semibold text-navy">Our Vision</h4>
+                                <p class="text-sm text-gray-500">Creating global citizens ready to tackle tomorrow's challenges.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-primary flex gap-4 items-center">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Principal" class="w-16 h-16 rounded-full object-cover shadow-md" loading="lazy">
+                        <div>
+                            <p class="italic text-gray-600 text-sm">"Education is not preparation for life; education is life itself."</p>
+                            <h5 class="font-bold text-navy mt-1 text-sm">- Dr. Robert Harrison, Principal</h5>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative animate-on-scroll delay-200">
+                    <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students in library" class="w-full h-auto" loading="lazy">
+                    </div>
+                    <!-- Decorative Elements -->
+                    <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-gold rounded-2xl -z-10"></div>
+                    <div class="absolute -top-6 -right-6 w-32 h-32 border-4 border-primary rounded-2xl -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 animate-on-scroll">
+                <span class="text-primary font-semibold uppercase tracking-wider text-sm">Why Choose Us</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-navy mt-2 mb-4">Discover the Lincoln Advantage</h2>
+                <p class="text-gray-500">We provide a supportive, challenging, and technologically advanced environment that prepares students for success in higher education and beyond.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-light p-8 rounded-2xl hover:bg-white hover:shadow-soft transition-all duration-300 group animate-on-scroll">
+                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-primary text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-navy mb-3">Experienced Faculty</h3>
+                    <p class="text-gray-500 text-sm">Learn from award-winning educators holding advanced degrees and real-world experience.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-light p-8 rounded-2xl hover:bg-white hover:shadow-soft transition-all duration-300 group animate-on-scroll delay-100">
+                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-primary text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-navy mb-3">STEM Education</h3>
+                    <p class="text-gray-500 text-sm">Cutting-edge science, technology, engineering, and math programs integrated into the core curriculum.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-light p-8 rounded-2xl hover:bg-white hover:shadow-soft transition-all duration-300 group animate-on-scroll delay-200">
+                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-primary text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-navy mb-3">Safe Environment</h3>
+                    <p class="text-gray-500 text-sm">A secure, inclusive, and nurturing campus equipped with modern safety protocols.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-light p-8 rounded-2xl hover:bg-white hover:shadow-soft transition-all duration-300 group animate-on-scroll delay-300">
+                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-primary text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-navy mb-3">Scholarship Programs</h3>
+                    <p class="text-gray-500 text-sm">Merit and need-based financial aid ensuring quality education is accessible to everyone.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Programs -->
+    <section id="academics" class="py-20 bg-navy text-white relative">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 30px 30px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 animate-on-scroll">
+                <div class="max-w-2xl">
+                    <span class="text-gold font-semibold uppercase tracking-wider text-sm">Academics</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold mt-2">Comprehensive Academic Programs</h2>
+                </div>
+                <a href="#" class="mt-4 md:mt-0 text-white border-b border-gold hover:text-gold transition">View All Programs &rarr;</a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Program 1 -->
+                <div class="bg-white/10 rounded-2xl overflow-hidden backdrop-blur-sm border border-white/10 hover:-translate-y-2 transition-all duration-300 group animate-on-scroll">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Elementary School" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" loading="lazy">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2 text-white">Elementary School</h3>
+                        <p class="text-gray-300 text-sm mb-4 line-clamp-2">Building a strong foundation in literacy, numeracy, and critical thinking for young learners.</p>
+                        <a href="#" class="inline-flex items-center text-sm font-medium text-gold hover:text-white transition">Learn More <i class="fas fa-chevron-right ml-1 text-xs"></i></a>
+                    </div>
+                </div>
+                <!-- Program 2 -->
+                <div class="bg-white/10 rounded-2xl overflow-hidden backdrop-blur-sm border border-white/10 hover:-translate-y-2 transition-all duration-300 group animate-on-scroll delay-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Middle School" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" loading="lazy">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2 text-white">Middle School</h3>
+                        <p class="text-gray-300 text-sm mb-4 line-clamp-2">Fostering independence and exploring advanced subjects through project-based learning.</p>
+                        <a href="#" class="inline-flex items-center text-sm font-medium text-gold hover:text-white transition">Learn More <i class="fas fa-chevron-right ml-1 text-xs"></i></a>
+                    </div>
+                </div>
+                <!-- Program 3 -->
+                <div class="bg-white/10 rounded-2xl overflow-hidden backdrop-blur-sm border border-white/10 hover:-translate-y-2 transition-all duration-300 group animate-on-scroll delay-200">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="High School" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" loading="lazy">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2 text-white">High School</h3>
+                        <p class="text-gray-300 text-sm mb-4 line-clamp-2">Rigorous AP courses, college prep, and diverse electives to prepare for higher education.</p>
+                        <a href="#" class="inline-flex items-center text-sm font-medium text-gold hover:text-white transition">Learn More <i class="fas fa-chevron-right ml-1 text-xs"></i></a>
+                    </div>
+                </div>
+                <!-- Program 4 -->
+                <div class="bg-white/10 rounded-2xl overflow-hidden backdrop-blur-sm border border-white/10 hover:-translate-y-2 transition-all duration-300 group animate-on-scroll delay-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="College Programs" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" loading="lazy">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2 text-white">College Degree</h3>
+                        <p class="text-gray-300 text-sm mb-4 line-clamp-2">Associate and Bachelor's degrees in Business, Technology, Arts, and Sciences.</p>
+                        <a href="#" class="inline-flex items-center text-sm font-medium text-gold hover:text-white transition">Learn More <i class="fas fa-chevron-right ml-1 text-xs"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admission Process -->
+    <section id="admissions" class="py-20 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 animate-on-scroll">
+                <span class="text-primary font-semibold uppercase tracking-wider text-sm">Admissions</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-navy mt-2">How to Apply</h2>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto timeline-line">
+                <!-- Step 1 -->
+                <div class="relative z-10 flex flex-col md:flex-row justify-between items-center mb-12 animate-on-scroll">
+                    <div class="md:w-5/12 hidden md:block text-right pr-8">
+                        <h4 class="text-xl font-bold text-navy">Step 1: Online Application</h4>
+                        <p class="text-gray-500 text-sm mt-2">Fill out our comprehensive online application form via the student portal.</p>
+                    </div>
+                    <div class="absolute left-5 md:left-1/2 transform -translate-x-1/2 w-10 h-10 bg-primary border-4 border-white rounded-full flex items-center justify-center text-white font-bold shadow">1</div>
+                    <div class="w-full md:w-5/12 pl-16 md:pl-8 text-left">
+                        <div class="md:hidden">
+                            <h4 class="text-xl font-bold text-navy">Step 1: Online Application</h4>
+                            <p class="text-gray-500 text-sm mt-2">Fill out our comprehensive online application form via the student portal.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 hidden md:block">
+                            <i class="fas fa-laptop text-3xl text-primary opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative z-10 flex flex-col md:flex-row justify-between items-center mb-12 animate-on-scroll">
+                    <div class="w-full md:w-5/12 pl-16 md:pl-0 md:pr-8 md:text-right">
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 hidden md:block">
+                            <i class="fas fa-file-alt text-3xl text-primary opacity-50"></i>
+                        </div>
+                    </div>
+                    <div class="absolute left-5 md:left-1/2 transform -translate-x-1/2 w-10 h-10 bg-primary border-4 border-white rounded-full flex items-center justify-center text-white font-bold shadow">2</div>
+                    <div class="w-full md:w-5/12 pl-16 md:pl-8 text-left">
+                        <h4 class="text-xl font-bold text-navy">Step 2: Document Submission</h4>
+                        <p class="text-gray-500 text-sm mt-2">Upload transcripts, recommendation letters, and standardized test scores.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative z-10 flex flex-col md:flex-row justify-between items-center mb-12 animate-on-scroll">
+                    <div class="md:w-5/12 hidden md:block text-right pr-8">
+                        <h4 class="text-xl font-bold text-navy">Step 3: Interview</h4>
+                        <p class="text-gray-500 text-sm mt-2">Shortlisted candidates will be invited for an in-person or virtual interview with faculty.</p>
+                    </div>
+                    <div class="absolute left-5 md:left-1/2 transform -translate-x-1/2 w-10 h-10 bg-primary border-4 border-white rounded-full flex items-center justify-center text-white font-bold shadow">3</div>
+                    <div class="w-full md:w-5/12 pl-16 md:pl-8 text-left">
+                        <div class="md:hidden">
+                            <h4 class="text-xl font-bold text-navy">Step 3: Interview</h4>
+                            <p class="text-gray-500 text-sm mt-2">Shortlisted candidates will be invited for an in-person or virtual interview with faculty.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 hidden md:block">
+                            <i class="fas fa-comments text-3xl text-primary opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative z-10 flex flex-col md:flex-row justify-between items-center animate-on-scroll">
+                    <div class="w-full md:w-5/12 pl-16 md:pl-0 md:pr-8 md:text-right">
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 hidden md:block">
+                            <i class="fas fa-graduation-cap text-3xl text-gold opacity-80"></i>
+                        </div>
+                    </div>
+                    <div class="absolute left-5 md:left-1/2 transform -translate-x-1/2 w-10 h-10 bg-gold border-4 border-white rounded-full flex items-center justify-center text-white font-bold shadow">4</div>
+                    <div class="w-full md:w-5/12 pl-16 md:pl-8 text-left">
+                        <h4 class="text-xl font-bold text-navy">Step 4: Admission Confirmation</h4>
+                        <p class="text-gray-500 text-sm mt-2">Receive your offer letter and submit the enrollment fee to secure your spot.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 animate-on-scroll">
+                <a href="#" class="inline-block bg-primary text-white font-semibold px-8 py-3 rounded-full hover:bg-navy transition shadow-md">Apply Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Section -->
+    <section id="faculty" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 animate-on-scroll">
+                <span class="text-primary font-semibold uppercase tracking-wider text-sm">Our Faculty</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-navy mt-2">Meet Our Expert Educators</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- Faculty 1 -->
+                <div class="bg-light rounded-2xl overflow-hidden shadow-sm group animate-on-scroll">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Prof. Sarah Jenkins" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary hover:bg-primary hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary hover:bg-primary hover:text-white transition"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-bold text-lg text-navy">Dr. Sarah Jenkins</h3>
+                        <p class="text-primary text-sm font-medium">Head of Science Dept.</p>
+                        <p class="text-gray-500 text-xs mt-2">Ph.D. in Physics, MIT</p>
+                    </div>
+                </div>
+                <!-- Faculty 2 -->
+                <div class="bg-light rounded-2xl overflow-hidden shadow-sm group animate-on-scroll delay-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Prof. James Carter" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary hover:bg-primary hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary hover:bg-primary hover:text-white transition"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-bold text-lg text-navy">Prof. James Carter</h3>
+                        <p class="text-primary text-sm font-medium">Professor of History</p>
+                        <p class="text-gray-500 text-xs mt-2">M.A. History, Stanford</p>
+                    </div>
+                </div>
+                <!-- Faculty 3 -->
+                <div class="bg-light rounded-2xl overflow-hidden shadow-sm group animate-on-scroll delay-200">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Mrs. Emily Chen" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary hover:bg-primary hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary hover:bg-primary hover:text-white transition"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-bold text-lg text-navy">Dr. Emily Chen</h3>
+                        <p class="text-primary text-sm font-medium">Mathematics Lead</p>
+                        <p class="text-gray-500 text-xs mt-2">Ph.D. Mathematics, Berkeley</p>
+                    </div>
+                </div>
+                <!-- Faculty 4 -->
+                <div class="bg-light rounded-2xl overflow-hidden shadow-sm group animate-on-scroll delay-300">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Mr. David Wilson" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary hover:bg-primary hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary hover:bg-primary hover:text-white transition"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-bold text-lg text-navy">David Wilson</h3>
+                        <p class="text-primary text-sm font-medium">Arts & Culture Director</p>
+                        <p class="text-gray-500 text-xs mt-2">MFA, Yale University</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campus Facilities & Student Life -->
+    <section id="campus" class="py-20 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 animate-on-scroll">
+                <span class="text-primary font-semibold uppercase tracking-wider text-sm">Campus Life</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-navy mt-2">World-Class Facilities</h2>
+            </div>
+
+            <!-- Facilities Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+                <div class="bg-white p-6 rounded-xl text-center shadow-sm hover:shadow-md transition animate-on-scroll">
+                    <i class="fas fa-microscope text-3xl text-primary mb-3"></i>
+                    <h4 class="font-bold text-gray-800">Science Labs</h4>
+                </div>
+                <div class="bg-white p-6 rounded-xl text-center shadow-sm hover:shadow-md transition animate-on-scroll delay-100">
+                    <i class="fas fa-book-reader text-3xl text-primary mb-3"></i>
+                    <h4 class="font-bold text-gray-800">Digital Library</h4>
+                </div>
+                <div class="bg-white p-6 rounded-xl text-center shadow-sm hover:shadow-md transition animate-on-scroll delay-200">
+                    <i class="fas fa-running text-3xl text-primary mb-3"></i>
+                    <h4 class="font-bold text-gray-800">Sports Complex</h4>
+                </div>
+                <div class="bg-white p-6 rounded-xl text-center shadow-sm hover:shadow-md transition animate-on-scroll delay-300">
+                    <i class="fas fa-theater-masks text-3xl text-primary mb-3"></i>
+                    <h4 class="font-bold text-gray-800">Auditorium</h4>
+                </div>
+            </div>
+
+            <!-- Gallery -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-2 img-zoom-container rounded-2xl animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sports Event" class="w-full h-64 object-cover" loading="lazy">
+                </div>
+                <div class="img-zoom-container rounded-2xl animate-on-scroll delay-100">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Students in group" class="w-full h-64 object-cover" loading="lazy">
+                </div>
+                <div class="img-zoom-container rounded-2xl animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1511629091441-ee46146481b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Graduation" class="w-full h-64 object-cover" loading="lazy">
+                </div>
+                <div class="md:col-span-2 img-zoom-container rounded-2xl animate-on-scroll delay-100">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Classroom" class="w-full h-64 object-cover" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Events Section -->
+    <section id="news" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-3 gap-12">
+                
+                <!-- Latest News -->
+                <div class="lg:col-span-2">
+                    <div class="flex justify-between items-end mb-8 animate-on-scroll">
+                        <div>
+                            <span class="text-primary font-semibold uppercase tracking-wider text-sm">News</span>
+                            <h2 class="font-serif text-3xl font-bold text-navy mt-1">Latest Updates</h2>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <!-- News Item 1 -->
+                        <article class="flex flex-col sm:flex-row gap-6 bg-light p-4 rounded-2xl hover:shadow-md transition animate-on-scroll">
+                            <img src="https://images.unsplash.com/photo-1564069114553-7215e1ff1890?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Science Fair" class="w-full sm:w-48 h-32 object-cover rounded-xl" loading="lazy">
+                            <div class="flex-1">
+                                <div class="text-xs text-primary font-bold mb-2 uppercase">Academics &bull; Oct 15, 2026</div>
+                                <h3 class="font-bold text-lg text-navy mb-2 hover:text-primary transition cursor-pointer">Annual Science Fair Showcases Student Innovations</h3>
+                                <p class="text-gray-500 text-sm line-clamp-2">Over 200 projects were displayed at this year's regional science fair held in the main auditorium.</p>
+                                <a href="#" class="inline-block mt-2 text-sm font-medium text-navy border-b border-primary hover:text-primary">Read More</a>
+                            </div>
+                        </article>
+                        
+                        <!-- News Item 2 -->
+                        <article class="flex flex-col sm:flex-row gap-6 bg-light p-4 rounded-2xl hover:shadow-md transition animate-on-scroll delay-100">
+                            <img src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Award Ceremony" class="w-full sm:w-48 h-32 object-cover rounded-xl" loading="lazy">
+                            <div class="flex-1">
+                                <div class="text-xs text-primary font-bold mb-2 uppercase">Campus &bull; Oct 10, 2026</div>
+                                <h3 class="font-bold text-lg text-navy mb-2 hover:text-primary transition cursor-pointer">Lincoln Academy Wins National Debate Championship</h3>
+                                <p class="text-gray-500 text-sm line-clamp-2">Our senior debate team secured first place against 50 other schools in the national finals.</p>
+                                <a href="#" class="inline-block mt-2 text-sm font-medium text-navy border-b border-primary hover:text-primary">Read More</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Upcoming Events -->
+                <div>
+                    <div class="mb-8 animate-on-scroll">
+                        <span class="text-primary font-semibold uppercase tracking-wider text-sm">Events</span>
+                        <h2 class="font-serif text-3xl font-bold text-navy mt-1">Upcoming Events</h2>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- Event 1 -->
+                        <div class="bg-navy text-white p-5 rounded-2xl flex items-start gap-4 animate-on-scroll">
+                            <div class="bg-white/10 rounded-xl p-3 text-center min-w-[70px]">
+                                <span class="block text-sm text-gold font-bold">NOV</span>
+                                <span class="block text-2xl font-bold">12</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Fall Open House</h4>
+                                <p class="text-sm text-gray-300 mb-2">9:00 AM - Main Campus</p>
+                                <a href="#" class="text-xs text-gold hover:text-white transition uppercase font-semibold tracking-wider">Register &rarr;</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Event 2 -->
+                        <div class="bg-light border border-gray-100 p-5 rounded-2xl flex items-start gap-4 animate-on-scroll delay-100">
+                            <div class="bg-primary/10 rounded-xl p-3 text-center min-w-[70px]">
+                                <span class="block text-sm text-primary font-bold">NOV</span>
+                                <span class="block text-2xl font-bold text-navy">18</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg text-navy mb-1">Alumni Meetup 2026</h4>
+                                <p class="text-sm text-gray-500 mb-2">6:00 PM - Grand Hall</p>
+                                <a href="#" class="text-xs text-primary hover:text-navy transition uppercase font-semibold tracking-wider">Register &rarr;</a>
+                            </div>
+                        </div>
+
+                        <!-- Event 3 -->
+                        <div class="bg-light border border-gray-100 p-5 rounded-2xl flex items-start gap-4 animate-on-scroll delay-200">
+                            <div class="bg-primary/10 rounded-xl p-3 text-center min-w-[70px]">
+                                <span class="block text-sm text-primary font-bold">DEC</span>
+                                <span class="block text-2xl font-bold text-navy">05</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg text-navy mb-1">Winter Arts Festival</h4>
+                                <p class="text-sm text-gray-500 mb-2">4:00 PM - Theater</p>
+                                <a href="#" class="text-xs text-primary hover:text-navy transition uppercase font-semibold tracking-wider">Register &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-navy relative overflow-hidden">
+        <!-- Abstract Shapes -->
+        <div class="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 bg-primary rounded-full opacity-20 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 bg-gold rounded-full opacity-10 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16 animate-on-scroll text-white">
+                <span class="text-gold font-semibold uppercase tracking-wider text-sm">Testimonials</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold mt-2">What Our Community Says</h2>
+            </div>
+
+            <!-- Simple Carousel (Vanilla JS handled) -->
+            <div class="relative max-w-4xl mx-auto overflow-hidden animate-on-scroll">
+                <div id="testimonial-slider" class="flex transition-transform duration-500 ease-in-out">
+                    <!-- Slide 1 -->
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 text-center">
+                            <div class="text-gold text-xl mb-4">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-gray-200 text-lg md:text-xl italic mb-6">"The dedication of the teachers here is unmatched. My son has grown not just academically, but as a confident young leader. Choosing Lincoln Heritage was the best decision we made."</p>
+                            <div class="flex items-center justify-center gap-4">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Parent" class="w-12 h-12 rounded-full object-cover">
+                                <div class="text-left">
+                                    <h5 class="text-white font-bold">Amanda Richardson</h5>
+                                    <p class="text-gray-400 text-xs">Parent of High School Student</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 text-center">
+                            <div class="text-gold text-xl mb-4">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-gray-200 text-lg md:text-xl italic mb-6">"The STEM program gave me the foundation I needed to get accepted into MIT. The facilities are top-notch and the collaborative environment really pushes you to excel."</p>
+                            <div class="flex items-center justify-center gap-4">
+                                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Alumni" class="w-12 h-12 rounded-full object-cover">
+                                <div class="text-left">
+                                    <h5 class="text-white font-bold">Michael Chang</h5>
+                                    <p class="text-gray-400 text-xs">Alumni, Class of 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carousel Controls -->
+                <div class="flex justify-center mt-6 gap-2">
+                    <button id="prev-slide" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/30 text-white transition flex items-center justify-center"><i class="fas fa-chevron-left"></i></button>
+                    <button id="next-slide" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/30 text-white transition flex items-center justify-center"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-light">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 animate-on-scroll">
+                <span class="text-primary font-semibold uppercase tracking-wider text-sm">FAQ</span>
+                <h2 class="font-serif text-3xl font-bold text-navy mt-2">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-4 animate-on-scroll">
+                <!-- Accordion 1 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden accordion-item">
+                    <button class="w-full px-6 py-4 text-left font-bold text-navy flex justify-between items-center focus:outline-none">
+                        <span>What is the student-to-teacher ratio?</span>
+                        <i class="fas fa-plus text-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="px-6 pb-4 text-gray-500 text-sm hidden accordion-content">
+                        We maintain a strict 15:1 student-to-teacher ratio. This ensures that every student receives personalized attention and personalized guidance throughout their academic journey.
+                    </div>
+                </div>
+                <!-- Accordion 2 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden accordion-item">
+                    <button class="w-full px-6 py-4 text-left font-bold text-navy flex justify-between items-center focus:outline-none">
+                        <span>Do you offer financial aid or scholarships?</span>
+                        <i class="fas fa-plus text-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="px-6 pb-4 text-gray-500 text-sm hidden accordion-content">
+                        Yes, we offer comprehensive merit-based and need-based scholarship programs. Applications for financial aid open alongside standard admission applications in November.
+                    </div>
+                </div>
+                <!-- Accordion 3 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden accordion-item">
+                    <button class="w-full px-6 py-4 text-left font-bold text-navy flex justify-between items-center focus:outline-none">
+                        <span>Are extracurricular activities mandatory?</span>
+                        <i class="fas fa-plus text-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="px-6 pb-4 text-gray-500 text-sm hidden accordion-content">
+                        While not mandatory, we strongly encourage participation. We believe in holistic development and offer over 40 distinct clubs, sports teams, and cultural organizations.
+                    </div>
+                </div>
+                <!-- Accordion 4 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden accordion-item">
+                    <button class="w-full px-6 py-4 text-left font-bold text-navy flex justify-between items-center focus:outline-none">
+                        <span>How can parents track student progress?</span>
+                        <i class="fas fa-plus text-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="px-6 pb-4 text-gray-500 text-sm hidden accordion-content">
+                        Parents are given access to our secure digital portal, where they can view real-time grades, attendance, assignment feedback, and message teachers directly.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section & Newsletter -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Contact Info & Form -->
+                <div class="animate-on-scroll">
+                    <span class="text-primary font-semibold uppercase tracking-wider text-sm">Contact Us</span>
+                    <h2 class="font-serif text-3xl font-bold text-navy mt-2 mb-6">Get In Touch</h2>
+                    
+                    <div class="flex gap-4 mb-8">
+                        <div class="w-12 h-12 bg-light rounded-full flex items-center justify-center text-primary flex-shrink-0">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-navy">Campus Address</h4>
+                            <p class="text-gray-500 text-sm">1234 Heritage Way, Education City,<br>State 12345, United States</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 mb-8">
+                        <div class="w-12 h-12 bg-light rounded-full flex items-center justify-center text-primary flex-shrink-0">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-navy">Phone & Email</h4>
+                            <p class="text-gray-500 text-sm">+1 (800) 123-4567<br>admissions@lincolnheritage.edu</p>
+                        </div>
+                    </div>
+
+                    <form class="space-y-4 mt-8">
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="text" placeholder="First Name" class="w-full px-4 py-3 bg-light border border-gray-200 rounded-lg focus:outline-none focus:border-primary transition" required>
+                            <input type="text" placeholder="Last Name" class="w-full px-4 py-3 bg-light border border-gray-200 rounded-lg focus:outline-none focus:border-primary transition" required>
+                        </div>
+                        <input type="email" placeholder="Email Address" class="w-full px-4 py-3 bg-light border border-gray-200 rounded-lg focus:outline-none focus:border-primary transition" required>
+                        <textarea rows="4" placeholder="Your Message" class="w-full px-4 py-3 bg-light border border-gray-200 rounded-lg focus:outline-none focus:border-primary transition" required></textarea>
+                        <button type="submit" class="bg-navy text-white px-8 py-3 rounded-lg font-medium hover:bg-primary transition w-full sm:w-auto">Send Message</button>
+                    </form>
+                </div>
+
+                <!-- Map & Newsletter -->
+                <div class="flex flex-col gap-8 animate-on-scroll delay-200">
+                    <!-- Google Map Placeholder -->
+                    <div class="bg-gray-200 rounded-2xl w-full h-64 overflow-hidden relative shadow-inner flex items-center justify-center">
+                        <!-- Normally an iframe goes here -->
+                        <div class="text-center text-gray-500">
+                            <i class="fas fa-map-marked-alt text-4xl mb-2 text-gray-400"></i>
+                            <p class="font-medium">Google Maps Integration</p>
+                            <p class="text-xs">Location Placeholder</p>
+                        </div>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div class="bg-primary rounded-2xl p-8 text-white shadow-xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-5 rounded-full -mr-10 -mt-10"></div>
+                        <h3 class="font-serif text-2xl font-bold mb-2">Subscribe to our Newsletter</h3>
+                        <p class="text-sm text-blue-200 mb-6">Stay updated with latest news, events, and admission alerts.</p>
+                        <form class="flex flex-col sm:flex-row gap-2">
+                            <input type="email" placeholder="Enter your email" class="flex-1 px-4 py-3 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-gold" required>
+                            <button type="submit" class="bg-gold text-navy font-bold px-6 py-3 rounded-lg hover:bg-yellow-400 transition">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-gray-300 pt-16 pb-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                
+                <!-- Column 1 -->
+                <div>
+                    <a href="#" class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-white">
+                            <i class="fas fa-university text-sm"></i>
+                        </div>
+                        <span class="font-serif font-bold text-xl text-white tracking-tight">Lincoln Heritage</span>
+                    </a>
+                    <p class="text-sm text-gray-400 mb-6 leading-relaxed">Empowering the next generation of leaders through academic excellence, innovation, and strong moral character.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-white transition"><i class="fab fa-facebook-f text-sm"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-white transition"><i class="fab fa-twitter text-sm"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-white transition"><i class="fab fa-instagram text-sm"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-white transition"><i class="fab fa-linkedin-in text-sm"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2 -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Quick Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#about" class="hover:text-gold transition">About the Academy</a></li>
+                        <li><a href="#academics" class="hover:text-gold transition">Academic Programs</a></li>
+                        <li><a href="#admissions" class="hover:text-gold transition">Admissions Process</a></li>
+                        <li><a href="#campus" class="hover:text-gold transition">Campus Life</a></li>
+                        <li><a href="#faculty" class="hover:text-gold transition">Our Faculty</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3 -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Departments</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-gold transition">Science & Technology</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Business & Economics</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Arts & Humanities</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Physical Education</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Online Learning</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4 -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Office Hours</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex justify-between border-b border-gray-800 pb-2">
+                            <span>Mon - Fri:</span> <span>8:00 AM - 5:00 PM</span>
+                        </li>
+                        <li class="flex justify-between border-b border-gray-800 pb-2">
+                            <span>Saturday:</span> <span>9:00 AM - 1:00 PM</span>
+                        </li>
+                        <li class="flex justify-between text-primary font-medium pt-1">
+                            <span>Sunday:</span> <span>Closed</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 Lincoln Heritage Academy. All Rights Reserved.</p>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 w-12 h-12 bg-primary text-white rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:bg-navy hover:-translate-y-1 z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript (Vanilla) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. Mobile Menu Toggle
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu on link click
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+
+            // 2. Sticky Header Styling on Scroll & Back to top button
+            const header = document.getElementById('header');
+            const backToTop = document.getElementById('back-to-top');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('shadow-md', 'py-1');
+                    header.classList.remove('py-0');
+                    
+                    backToTop.classList.remove('opacity-0', 'invisible');
+                    backToTop.classList.add('opacity-100', 'visible');
+                } else {
+                    header.classList.remove('shadow-md', 'py-1');
+                    header.classList.add('py-0');
+                    
+                    backToTop.classList.add('opacity-0', 'invisible');
+                    backToTop.classList.remove('opacity-100', 'visible');
+                }
+            });
+
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. Scroll Animations using Intersection Observer
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+
+            // 4. Number Counter Animation
+            const runCounter = (element) => {
+                const target = parseInt(element.getAttribute('data-target'));
+                const duration = 2000; // 2 seconds
+                const step = target / (duration / 16); // 60fps
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += step;
+                    if (current < target) {
+                        element.innerText = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        element.innerText = target;
+                    }
+                };
+                updateCounter();
+            };
+
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        runCounter(entry.target);
+                        counterObserver.unobserve(entry.target);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.counter, .counter-mobile').forEach(el => {
+                counterObserver.observe(el);
+            });
+
+            // 5. Accordion Logic for FAQ
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            accordionItems.forEach(item => {
+                const button = item.querySelector('button');
+                const content = item.querySelector('.accordion-content');
+                const icon = item.querySelector('i');
+
+                button.addEventListener('click', () => {
+                    const isOpen = !content.classList.contains('hidden');
+                    
+                    // Close all
+                    accordionItems.forEach(otherItem => {
+                        otherItem.querySelector('.accordion-content').classList.add('hidden');
+                        otherItem.querySelector('i').classList.remove('rotate-45');
+                        otherItem.querySelector('button').classList.remove('text-primary');
+                    });
+
+                    // Open clicked if it was closed
+                    if (!isOpen) {
+                        content.classList.remove('hidden');
+                        icon.classList.add('rotate-45');
+                        button.classList.add('text-primary');
+                    }
+                });
+            });
+
+            // 6. Testimonial Carousel
+            const slider = document.getElementById('testimonial-slider');
+            const prevBtn = document.getElementById('prev-slide');
+            const nextBtn = document.getElementById('next-slide');
+            let currentSlide = 0;
+            const totalSlides = slider.children.length;
+
+            const updateSlider = () => {
+                slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+            };
+
+            nextBtn.addEventListener('click', () => {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateSlider();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                updateSlider();
+            });
+
+            // Auto advance carousel
+            setInterval(() => {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateSlider();
+            }, 6000);
+
+        });
+    </script>
+</body>
+</html>
